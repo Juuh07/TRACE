@@ -1,0 +1,13 @@
+{
+  "nome": "Acesso fora do expediente",
+  "narrativa": "O servidor da empresa foi acessado de madrugada. O usuário dono da conta diz que estava de férias.",
+  "objetivo": "Descobrir quem realmente usou a conta e como.",
+  "evidencias": [
+    {
+      "nome": "Log de login do servidor",
+      "tipo": "log",
+      "timestamp": "2026-12-02 03:12:44",
+      "conteudo": "login OK | user=marcos | ip=10.0.0.45"
+    }
+  ]
+}

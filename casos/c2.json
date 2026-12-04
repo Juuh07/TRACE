@@ -1,0 +1,49 @@
+{
+  "nome": "Vazamento da base de clientes",
+  "narrativa": "Na noite de 10/11, a lista de clientes da Aurora Têxtil apareceu à venda num fórum. A equipe de TI suspeita de um envio por e-mail naquela tarde. O RH quer um relatório sobre quem foi o responsável.",
+  "objetivo": "Reconstruir como o arquivo clientes_2026.xlsx saiu da empresa e identificar quem o enviou.",
+  "evidencias": [
+    {
+      "nome": "Log do servidor de arquivos",
+      "tipo": "log",
+      "timestamp": "2026-11-10 13:58:12",
+      "conteudo": "download | user=paulo.lima | arquivo=clientes_2026.xlsx | ip=10.0.2.31"
+    },
+    {
+      "nome": "Log do webmail",
+      "tipo": "log",
+      "timestamp": "2026-11-10 14:05:02",
+      "conteudo": "login OK | user=renata.sousa | ip=10.0.2.31 | metodo=senha"
+    },
+    {
+      "nome": "Log do servidor de e-mail",
+      "tipo": "e-mail",
+      "timestamp": "2026-11-10 14:07:33",
+      "conteudo": "envio | de=renata.sousa@aurora.example | para=rs88.pessoal@mailbox.example | anexo=clientes_2026.xlsx (4,2 MB)"
+    },
+    {
+      "nome": "Catraca: saída da Renata",
+      "tipo": "portaria",
+      "timestamp": "2026-11-10 13:31:20",
+      "conteudo": "saida | cracha=renata.sousa"
+    },
+    {
+      "nome": "Catraca: retorno da Renata",
+      "tipo": "portaria",
+      "timestamp": "2026-11-10 14:42:55",
+      "conteudo": "entrada | cracha=renata.sousa"
+    },
+    {
+      "nome": "Catraca: entrada do Paulo",
+      "tipo": "portaria",
+      "timestamp": "2026-11-10 08:12:40",
+      "conteudo": "entrada | cracha=paulo.lima | saida=nao registrada ate 18:00"
+    },
+    {
+      "nome": "Tabela de endereços da rede (DHCP)",
+      "tipo": "rede",
+      "timestamp": "2026-11-10 08:00:00",
+      "conteudo": "10.0.2.18 -> PC-RENATA | 10.0.2.31 -> PC-PAULO"
+    }
+  ]
+}
